@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Notepad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Plus Button -->
+  <div class="add-btn" onclick="openNote()">
+    +
+  </div>
+
+  <!-- Note Editor -->
+  <div class="note-box" id="noteBox">
+    <input type="text" id="title" placeholder="Note Title">
+    <p id="date"></p>
+    <textarea id="content" placeholder="Write your note here..."></textarea>
+
+    <div class="btns">
+      <button class="save" onclick="saveNote()">Save</button>
+      <button class="delete" onclick="deleteNote()">Delete</button>
+    </div>
+  </div>
+
+  <!-- Saved Notes -->
+  <div class="notes-list" id="notesList"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  margin: 0;
+  padding: 0;
+}
+
+.add-btn {
+  width: 60px;
+  height: 60px;
+  background: orange;
+  color: white;
+  font-size: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.note-box {
+  display: none;
+  width: 90%;
+  max-width: 400px;
+  margin: 20px auto;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.note-box input,
+.note-box textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.note-box textarea {
+  height: 100px;
+}
+
+.btns {
+  display: flex;
+  justify-content: space-between;
+}
+
+.save {
+  background: green;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.delete {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.notes-list {
+  padding: 15px;
+}
+
+.note-item {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function openNote() {
+  document.getElementById("noteBox").style.display = "block";
+  document.getElementById("date").innerText =
+    new Date().toDateString();
+}
+
+function saveNote() {
+  let title = document.getElementById("title").value;
+  let content = document.getElementById("content").value;
+  let date = document.getElementById("date").innerText;
+
+  if (title === "" || content === "") {
+    alert("Please write something");
+    return;
+  }
+
+  notes.push({ title, content, date });
+  localStorage.setItem("notes", JSON.stringify(notes));
+
+  clearNote();
+  showNotes();
+}
+
+function deleteNote() {
+  clearNote();
+}
+
+function clearNote() {
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  document.getElementById("noteBox").style.display = "none";
+}
+
+function showNotes() {
+  let list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  notes.forEach(note => {
+    let div = document.createElement("div");
+    div.className = "note-item";
+    div.innerHTML = `
+      <h3>${note.title}</h3>
+      <small>${note.date}</small>
+      <p>${note.content}</p>
+    `;
+    list.appendChild(div);
+  });
+}
+
+showNotes();
+# Simple Notepad App
+
+A clean white background notepad app made with HTML, CSS, and JavaScript.
+
+## Features
+- Orange round plus button
+- Add note title with date
+- Save & delete buttons
+- Notes saved using localStorage
+- View saved notes list
+
+## How to Use
+1. Clone or download repository
+2. Open index.html in browser
+3. Click + to add note
